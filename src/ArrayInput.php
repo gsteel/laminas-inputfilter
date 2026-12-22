@@ -17,9 +17,8 @@ use function sprintf;
 
 /**
  * @psalm-import-type InputSpecification from InputFilterInterface
- * @final
  */
-class ArrayInput extends Input
+final class ArrayInput extends Input
 {
     /**
      * Error message key used when the array validator chain accepts a value that is not an array
