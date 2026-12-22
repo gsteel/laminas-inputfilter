@@ -36,13 +36,13 @@ final class ArrayInput extends Input
      * @param InputSpecification $options
      */
     public function __construct(
-        FilterChainInterface $filterChain,
-        ValidatorChainInterface $validatorChain,
-        protected ValidatorChainInterface $arrayValidatorChain,
+        FilterChainInterface $elementFilterChain,
+        ValidatorChainInterface $elementValidatorChain,
+        private readonly ValidatorChainInterface $arrayValidatorChain,
         string|int $name,
         array $options = [],
     ) {
-        parent::__construct($filterChain, $validatorChain, $name, $options);
+        parent::__construct($elementFilterChain, $elementValidatorChain, $name, $options);
     }
 
     public function getArrayValidatorChain(): ValidatorChainInterface
